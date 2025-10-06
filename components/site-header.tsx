@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3 ">
           <Image
             src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-wYqIbDoyvkGUq9zLgGe9bgy072zEzZ.png"
             alt="AHYDA Logo"
@@ -27,7 +27,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-8 px-4">
           <Link href="#about" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
             About
           </Link>
@@ -48,7 +48,7 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 px-4">
           <Button asChild className="hidden sm:inline-flex">
             <Link href="#donate">Donate</Link>
           </Button>
@@ -64,7 +64,7 @@ export function SiteHeader() {
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border">
-          <nav className="container flex flex-col gap-4 py-6">
+          <nav className="container mx-auto max-w-7xl px-8 md:px-16 lg:px-24 py-6 flex flex-col gap-4">
             <Link
               href="#about"
               className="text-sm font-medium text-foreground hover:text-primary transition-colors"

@@ -40,8 +40,8 @@ const programs = [
 
 export function ProgramsSection() {
   return (
-    <section id="programs" className="py-16 md:py-24 bg-muted/30">
-      <div className="container px-4 md:px-6">
+    <section id="programs" className="py-16 md:py-24 lg:py-32 bg-muted/30">
+      <div className="container mx-auto max-w-7xl px-8 md:px-16 lg:px-24">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">
             Our <span className="text-primary">Programs</span>
@@ -52,12 +52,12 @@ export function ProgramsSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {programs.map((program, index) => {
             const Icon = program.icon
             return (
               <Card key={index} className="border-2 hover:border-primary/50 transition-colors">
-                <CardHeader>
+                <CardHeader className="px-8 pt-8">
                   <div
                     className={`w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 ${program.color}`}
                   >
@@ -65,7 +65,7 @@ export function ProgramsSection() {
                   </div>
                   <CardTitle className="text-xl">{program.title}</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="px-8 pb-8">
                   <CardDescription className="text-base leading-relaxed">{program.description}</CardDescription>
                 </CardContent>
               </Card>

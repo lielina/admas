@@ -14,29 +14,29 @@ export function ImpactSection() {
           </p>
         </div>
 
-        {/* Impact Stats */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          <Card className="bg-primary text-primary-foreground border-0">
-            <CardContent className="pt-6 text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">5,000</div>
-              <p className="text-primary-foreground/90">
-                Youth trained in vocational and entrepreneurial skills by 2029
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-secondary text-secondary-foreground border-0">
-            <CardContent className="pt-6 text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">1,000</div>
-              <p className="text-secondary-foreground/90">Youth engaged in civic leadership programs</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-primary text-primary-foreground border-0">
-            <CardContent className="pt-6 text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">50+</div>
-              <p className="text-primary-foreground/90">Partnerships with government, CSOs, and private sector</p>
-            </CardContent>
-          </Card>
-        </div>
+       {/* Impact Stats */}
+<div className="grid md:grid-cols-3 gap-8 mb-12 mx-auto max-w-7xl px-8 md:px-16 lg:px-24 py-8 md:py-12 lg:py-16">
+  <Card className="bg-primary text-primary-foreground border-0">
+    <CardContent className="p-8 text-center">
+      <div className="text-4xl md:text-5xl font-bold mb-2">5,000</div>
+      <p className="text-primary-foreground/90">
+        Youth trained in vocational and entrepreneurial skills by 2029
+      </p>
+    </CardContent>
+  </Card>
+  <Card className="bg-secondary text-secondary-foreground border-0">
+    <CardContent className="p-8 text-center">
+      <div className="text-4xl md:text-5xl font-bold mb-2">1,000</div>
+      <p className="text-secondary-foreground/90">Youth engaged in civic leadership programs</p>
+    </CardContent>
+  </Card>
+  <Card className="bg-primary text-primary-foreground border-0">
+    <CardContent className="p-8 text-center">
+      <div className="text-4xl md:text-5xl font-bold mb-2">50+</div>
+      <p className="text-primary-foreground/90">Partnerships with government, CSOs, and private sector</p>
+    </CardContent>
+  </Card>
+</div>
 
         {/* Success Story */}
         <Card className="max-w-4xl mx-auto border-2">
