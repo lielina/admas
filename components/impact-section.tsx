@@ -1,6 +1,7 @@
-"use client"; 
+"use client";
+
 import { Card, CardContent } from "@/components/ui/card";
-import { Quote } from "lucide-react";
+import { Quote, Users, Award, Handshake } from "lucide-react";
 import dynamic from "next/dynamic";
 
 // Dynamically import Slider with SSR disabled
@@ -36,7 +37,6 @@ const successStories = [
 ];
 
 export function ImpactSection() {
-  // Slider settings for react-slick
   const sliderSettings = {
     dots: true,
     infinite: true,
@@ -48,67 +48,115 @@ export function ImpactSection() {
     autoplaySpeed: 5000,
     adaptiveHeight: true,
     className: "impact-carousel",
+    ariaLabel: "Success stories carousel", // Accessibility
   };
 
   return (
-    <section id="impact" className="py-16 md:py-24 bg-background">
-      <div className="container mx-auto px-4 md:px-6">
+    <section
+      id="impact"
+      className="py-16 sm:py-20 md:py-24 bg-background"
+      aria-labelledby="impact-heading"
+    >
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         <div className="w-full max-w-7xl mx-auto">
           {/* Header Section */}
           <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">
+            <h2
+              id="impact-heading"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-balance"
+            >
               Our <span className="text-primary">Impact</span>
             </h2>
-            <p className="text-lg text-muted-foreground text-pretty">
-              Real stories from the young people whose lives have been transformed through our programs.
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground text-pretty">
+              Real stories from the young people whose lives have been
+              transformed through our programs.
             </p>
           </div>
 
           {/* Impact Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12 px-4 md:px-8 lg:px-24 py-8 md:py-12 lg:py-16">
-            <Card className="bg-primary text-primary-foreground border-0 shadow-lg">
-              <CardContent className="p-6 md:p-8 text-center">
-                <div className="text-4xl md:text-5xl font-bold mb-2">5,000</div>
-                <p className="text-primary-foreground/90 text-sm md:text-base">
-                  Youth trained in vocational and entrepreneurial skills by 2029
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="bg-secondary text-secondary-foreground border-0 shadow-lg">
-              <CardContent className="p-6 md:p-8 text-center">
-                <div className="text-4xl md:text-5xl font-bold mb-2">1,000</div>
-                <p className="text-secondary-foreground/90 text-sm md:text-base">
-                  Youth engaged in civic leadership programs
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="bg-primary text-primary-foreground border-0 shadow-lg">
-              <CardContent className="p-6 md:p-8 text-center">
-                <div className="text-4xl md:text-5xl font-bold mb-2">50+</div>
-                <p className="text-primary-foreground/90 text-sm md:text-base">
-                  Partnerships with government, CSOs, and private sector
-                </p>
-              </CardContent>
-            </Card>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 mb-12 px-4 sm:px-6 md:px-8 lg:px-16 py-8 sm:py-10 md:py-12 lg:py-16">
+            {[
+              {
+                icon: (
+                  <Users className="h-8 w-8 md:h-10 md:w-10 mx-auto mb-4 text-primary-foreground/80" />
+                ),
+                stat: "5,000",
+                description:
+                  "Youth trained in vocational and entrepreneurial skills by 2029",
+                bgClass: "bg-gradient-to-br from-primary to-primary/80",
+                progress: 80, // Example progress percentage
+              },
+              {
+                icon: (
+                  <Award className="h-8 w-8 md:h-10 md:w-10 mx-auto mb-4 text-secondary-foreground/80" />
+                ),
+                stat: "1,000",
+                description: "Youth engaged in civic leadership programs",
+                bgClass: "bg-gradient-to-br from-secondary to-secondary/80",
+                progress: 60,
+              },
+              {
+                icon: (
+                  <Handshake className="h-8 w-8 md:h-10 md:w-10 mx-auto mb-4 text-primary-foreground/80" />
+                ),
+                stat: "50+",
+                description:
+                  "Partnerships with government, CSOs, and private sector",
+                bgClass: "bg-gradient-to-br from-primary to-primary/80",
+                progress: 90,
+              },
+            ].map((item, index) => (
+              <Card
+                key={index}
+                className={`border-0 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ${item.bgClass} text-primary-foreground flex flex-col justify-center min-h-[220px] sm:min-h-[240px] md:min-h-[260px]`}
+                aria-label={`Impact stat: ${item.description}`}
+              >
+                <CardContent className="p-6 sm:p-7 md:p-8 flex flex-col items-center justify-center text-center h-full">
+                  {item.icon}
+                  <div className="text-4xl sm:text-5xl md:text-6xl font-bold mb-3">
+                    {item.stat}
+                  </div>
+                  <p className="text-primary-foreground/90 text-sm sm:text-base md:text-lg leading-relaxed">
+                    {item.description}
+                  </p>
+                  <div className="w-full mt-4">
+                    <div className="h-2 bg-primary-foreground/20 rounded-full">
+                      <div
+                        className="h-full bg-primary-foreground rounded-full"
+                        style={{ width: `${item.progress}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
 
           {/* Success Stories Carousel */}
           <div className="max-w-4xl mx-auto">
             <Slider {...sliderSettings}>
               {successStories.map((story, index) => (
-                <Card key={index} className="border-2 mx-4">
-                  <CardContent className="pt-8 px-4 md:px-8">
-                    <Quote className="h-10 w-10 text-primary mb-4" />
-                    <blockquote className="text-xl md:text-2xl font-medium leading-relaxed mb-6 text-balance">
+                <Card
+                  key={index}
+                  className="border-2 mx-4 bg-background/95 backdrop-blur-sm shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  aria-label={`Testimonial by ${story.name}`}
+                >
+                  <CardContent className="pt-8 px-4 sm:px-6 md:px-8">
+                    <Quote className="h-8 w-8 sm:h-10 sm:w-10 text-primary mb-4 mx-auto" />
+                    <blockquote className="text-lg sm:text-xl md:text-2xl font-medium leading-relaxed mb-6 text-center text-balance">
                       {story.quote}
                     </blockquote>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center justify-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-lg">
                         {story.initial}
                       </div>
-                      <div>
-                        <p className="font-semibold">{story.name}</p>
-                        <p className="text-sm text-muted-foreground">{story.title}</p>
+                      <div className="text-center">
+                        <p className="font-semibold text-base sm:text-lg">
+                          {story.name}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {story.title}
+                        </p>
                       </div>
                     </div>
                   </CardContent>
