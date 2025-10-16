@@ -5,10 +5,10 @@ import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "luc
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-muted/30">
-      <div className="container py-12 md:py-16">
+      <div className="container mx-auto max-w-7xl px-8 md:px-16 lg:px-24 py-12 md:py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Logo and Description */}
-          <div className="space-y-4">
+          <div className="space-y-4 px-4">
             <Link href="/" className="flex items-center gap-3">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-wYqIbDoyvkGUq9zLgGe9bgy072zEzZ.png"
@@ -43,7 +43,7 @@ export function SiteFooter() {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="px-4">
             <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
             <ul className="space-y-3">
               <li>
@@ -73,7 +73,7 @@ export function SiteFooter() {
           </div>
 
           {/* Programs */}
-          <div>
+          <div className="px-4">
             <h3 className="font-semibold text-foreground mb-4">Programs</h3>
             <ul className="space-y-3">
               <li>
@@ -100,7 +100,7 @@ export function SiteFooter() {
           </div>
 
           {/* Contact Info */}
-          <div>
+          <div className="px-4">
             <h3 className="font-semibold text-foreground mb-4">Contact Us</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -121,7 +121,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border">
+        <div className="mt-12 pt-8 border-t border-border px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground text-center md:text-left">
               © {new Date().getFullYear()} Admas Holistic Youth Development Association. All rights reserved.

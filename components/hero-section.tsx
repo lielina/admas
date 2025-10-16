@@ -32,7 +32,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="container px-4 md:px-6 py-16 md:py-24 lg:py-32 relative z-10">
+      <div className="container mx-auto px-6 md:px-12 lg:px-16 py-16 md:py-24 lg:py-32 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <div className="space-y-8 animate-fade-in-up">

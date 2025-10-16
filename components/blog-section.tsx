@@ -10,7 +10,7 @@ export function BlogSection() {
 
   return (
     <section id="blog" className="py-16 md:py-24 bg-muted/30">
-      <div className="container px-4 md:px-6">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
           <Badge variant="outline" className="mb-4 text-primary border-primary/50">
@@ -26,7 +26,7 @@ export function BlogSection() {
         </div>
 
         {/* Blog Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 mb-12">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 mb-12 max-w-6xl mx-auto">
           {blogPosts.map((post) => (
             <Card
               key={post.id}
